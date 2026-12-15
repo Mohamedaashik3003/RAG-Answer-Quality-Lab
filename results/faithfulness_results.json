@@ -1,0 +1,214 @@
+[
+    {
+        "question": "What is Retrieval Augmented Generation and how does it work?",
+        "answer": "Retrieval Augmented Generation (RAG) is a technique that augments the input space of Language Models (LMs) with retrieved text passages. It leads to significant improvements in knowledge-intensive tasks after fine-tuning or when used with off-the-shelf LMs. RAG works by retrieving relevant passages from a corpus and feeding these passages along with the original question to the LM. Initially, retrieval was done only once at the beginning, but recent work proposes adaptive retrieval for generation on top of a proprietary LLM or training an LM to generate API calls for named entities.",
+        "evaluation": {
+            "status": "evaluated",
+            "faithfulness_score": 0.25,
+            "supported_claims": 1,
+            "unsupported_claims": 0,
+            "uncertain_claims": 3,
+            "total_claims": 4,
+            "claims": [
+                {
+                    "claim": "Retrieval Augmented Generation (RAG) is a technique that augments the input space of Language Models (LMs) with retrieved text passages.",
+                    "verdict": "uncertain",
+                    "evidence": "parametric knowledge they encapsulate (Zhang et al., 2023b; Muhlgay et al., 2023). Prior research has introduced the retrieval techniques to incorporate the knowledge relevant to input and augment generation, as exemplified by retrieval-augmented generation (RAG) (Lewis et al., 2020).",
+                    "evidence_verified": false,
+                    "source": null,
+                    "chunk_id": null
+                },
+                {
+                    "claim": "It leads to significant improvements in knowledge-intensive tasks after fine-tuning or when used with off-the-shelf LMs.",
+                    "verdict": "uncertain",
+                    "evidence": "A more recent work (Luo et al., 2023) instruction-tunes an LM with a fixed number of retrieved passages prepended to input, or pre-train a retriever and LM jointly, followed by few-shot fine-tuning on task datasets (Izacard et al., 2022b). While prior work often retrieves only once at the beginning, Jiang et al. (2023) propose to adaptively retrieve passages for generation on top of a proprietary LLM or Schick et al. (2023) train an LM to generate API calls for named entities. Yet, the improved task performance of such approaches often comes at the expense of runtime efficiency (Mallen et al., 2023), robustness to irrelevant context (Shi et al., 2023), and lack of attributions (Liu et al., 2023a; Gao et al., 2023).",
+                    "evidence_verified": false,
+                    "source": null,
+                    "chunk_id": null
+                },
+                {
+                    "claim": "RAG works by retrieving relevant passages from a corpus and feeding these passages along with the original question to the LM.",
+                    "verdict": "uncertain",
+                    "evidence": "parametric knowledge they encapsulate (Zhang et al., 2023b; Muhlgay et al., 2023). Prior research has introduced the retrieval techniques to incorporate the knowledge relevant to input and augment generation, as exemplified by retrieval-augmented generation (RAG) (Lewis et al., 2020). In this framework, the input to models is augmented by prepending relevant documents that are retrieved from an external knowledge corpus (Guu et al., 2020).",
+                    "evidence_verified": false,
+                    "source": null,
+                    "chunk_id": null
+                },
+                {
+                    "claim": "Initially, retrieval was done only once at the beginning, but recent work proposes adaptive retrieval for generation on top of a proprietary LLM or training an LM to generate API calls for named entities.",
+                    "verdict": "supported",
+                    "evidence": "Yet, the improved task performance of such approaches often comes at the expense of runtime efficiency (Mallen et al., 2023), robustness to irrelevant context (Shi et al., 2023), and lack of attributions (Liu et al., 2023a; Gao et al., 2023).",
+                    "evidence_verified": true,
+                    "source": "2310.11511_self_rag.pdf",
+                    "chunk_id": "2310.11511_self_rag_1200"
+                }
+            ],
+            "message": "Preliminary LLM-based evaluation. Score is supported claims divided by all extracted claims. Uncertain claims count as not verified. Manual review is required."
+        }
+    },
+    {
+        "question": "What is the Transformer architecture and how does self-attention work?",
+        "answer": "The Transformer architecture follows an encoder-decoder structure with stacked self-attention and point-wise, fully connected layers for both the encoder and decoder. Self-attention works by mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors. In the Transformer, different positions of a single sequence are related to compute a representation of the sequence. Self-attention has been used successfully in various tasks including reading comprehension, abstractive summarization, textual entailment, and learning task-independent sentence representations.",
+        "evaluation": {
+            "status": "evaluated",
+            "faithfulness_score": 0.25,
+            "supported_claims": 1,
+            "unsupported_claims": 0,
+            "uncertain_claims": 3,
+            "total_claims": 4,
+            "claims": [
+                {
+                    "claim": "The Transformer architecture follows an encoder-decoder structure with stacked self-attention and point-wise, fully connected layers for both the encoder and decoder.",
+                    "verdict": "uncertain",
+                    "evidence": "3.1 Encoder and Decoder Stacks Encoder: The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-wise fully connected feed-forward network. We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512. Decoder: The decoder is also composed of a stack of N = 6 identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack. Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization. We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions. This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i.",
+                    "evidence_verified": false,
+                    "source": null,
+                    "chunk_id": null
+                },
+                {
+                    "claim": "Self-attention works by mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors.",
+                    "verdict": "uncertain",
+                    "evidence": "The exact quotation is: 'An attention function can be described as mapping a query and a set of key-value pairs to an output, where the query, keys, values, and output are all vectors.'",
+                    "evidence_verified": false,
+                    "source": null,
+                    "chunk_id": null
+                },
+                {
+                    "claim": "In the Transformer, different positions of a single sequence are related to compute a representation of the sequence.",
+                    "verdict": "uncertain",
+                    "evidence": "The exact quotation from the context is: 'sometimes called intra-attention is an attention mechanism relating different positions of a single sequence in order to compute a representation of the sequence.'",
+                    "evidence_verified": false,
+                    "source": null,
+                    "chunk_id": null
+                },
+                {
+                    "claim": "Self-attention has been used successfully in various tasks including reading comprehension, abstractive summarization, textual entailment, and learning task-independent sentence representations.",
+                    "verdict": "supported",
+                    "evidence": "sometimes called intra-attention is an attention mechanism relating different positions of a single sequence in order to compute a representation of the sequence. Self-attention has been used successfully in a variety of tasks including reading comprehension, abstractive summarization, textual entailment and learning task-independent sentence representations [4, 27, 28, 22].",
+                    "evidence_verified": true,
+                    "source": "1706.03762_attention_transformers.pdf",
+                    "chunk_id": "1706.03762_attention_transformers_800"
+                }
+            ],
+            "message": "Preliminary LLM-based evaluation. Score is supported claims divided by all extracted claims. Uncertain claims count as not verified. Manual review is required."
+        }
+    },
+    {
+        "question": "What are sentence embeddings and how are they used?",
+        "answer": "Sentence embeddings are not directly discussed in the provided context.",
+        "evaluation": {
+            "status": "evaluated",
+            "faithfulness_score": 0.0,
+            "supported_claims": 0,
+            "unsupported_claims": 0,
+            "uncertain_claims": 1,
+            "total_claims": 1,
+            "claims": [
+                {
+                    "claim": "Sentence embeddings are not directly discussed in the provided context.",
+                    "verdict": "uncertain",
+                    "evidence": "the context discusses various embedding models and their applications but does not directly discuss sentence embeddings.",
+                    "evidence_verified": false,
+                    "source": null,
+                    "chunk_id": null
+                }
+            ],
+            "message": "Preliminary LLM-based evaluation. Score is supported claims divided by all extracted claims. Uncertain claims count as not verified. Manual review is required."
+        }
+    },
+    {
+        "question": "What is FAISS and how does similarity search work?",
+        "answer": "FAISS is an open-source library for similarity search and clustering of dense vectors. It can be applied to billions of vectors. For similarity search, FAISS uses an inverted file with product quantization (IVFPQ) index. This index partitions the embedding space into cells based on k-means clustering and assigns each document embedding to its nearest cell. When searching for the top-k matches for a single query embedding, only the nearest p (e.g., p = 10) partitions are searched. To improve memory efficiency, every embedding is divided into s (e.g., s = 16) sub-vectors, each represented using one byte. FAISS conducts the similarity computations in this compressed domain, leading to cheaper computations and thus faster search.",
+        "evaluation": {
+            "status": "evaluated",
+            "faithfulness_score": 0.2857142857142857,
+            "supported_claims": 2,
+            "unsupported_claims": 0,
+            "uncertain_claims": 5,
+            "total_claims": 7,
+            "claims": [
+                {
+                    "claim": "FAISS is an open-source library for similarity search and clustering of dense vectors.",
+                    "verdict": "uncertain",
+                    "evidence": "one document’s embeddings, we can use fast vector-similarity data structures to efficiently conduct this search between the query embedding and all document embeddings across the full collection. For this, we employ an off-the-shelf library for large-scale vector-similarity search, namely faiss [15] from Facebook.",
+                    "evidence_verified": false,
+                    "source": null,
+                    "chunk_id": null
+                },
+                {
+                    "claim": "It can be applied to billions of vectors.",
+                    "verdict": "uncertain",
+                    "evidence": "",
+                    "evidence_verified": false,
+                    "source": null,
+                    "chunk_id": null,
+                    "error": "Unterminated string starting at: line 3 column 17 (char 46)"
+                },
+                {
+                    "claim": "For similarity search, FAISS uses an inverted file with product quantization (IVFPQ) index.",
+                    "verdict": "uncertain",
+                    "evidence": "one document’s embeddings, we can use fast vector-similarity data structures to efficiently conduct this search between the query embedding and all document embeddings across the full collection. For this, we employ an off-the-shelf library for large-scale vector-similarity search, namely faiss [15] from Facebook. In particular, at the end of offline indexing (§3.4), we maintain a mapping from each embedding to its document of origin and then index all document embeddings into faiss. Subsequently, when serving queries, we use a two-stage procedure to retrieve the top-k documents from the entire collection. Both stages rely on ColBERT’s scoring: the first is an approximate stage aimed at filtering while the second is a refinement stage. For the first stage, we concurrently issue Nq vector-similarity queries (corresponding to each of the embeddings in Eq) onto our faiss index. This retrieves the top-k′ (e.g., k′ = k/2) matches for that vector 4htps://github.com/facebookresearch/faiss over all document embeddings. We map each of those to its document of origin, producing Nq ×k′ document IDs, only K ≤Nq ×k′ of which are unique. These K documents likely contain one or more embeddings that are highly similar to the query embeddings. For the second stage, we refine this set by exhaustively re-ranking only those K documents in the usual manner described in §3.5. In our faiss-based implementation, we use an IVFPQ index (“inverted file with product quantization”). This index partitions the embedding space into P (e.g., P = 1000) cells based on k-means clustering and then assigns each document embedding to its nearest cell based on the selected vector-similarity metric.",
+                    "evidence_verified": false,
+                    "source": null,
+                    "chunk_id": null
+                },
+                {
+                    "claim": "This index partitions the embedding space into cells based on k-means clustering and assigns each document embedding to its nearest cell.",
+                    "verdict": "uncertain",
+                    "evidence": "In particular, re-using gold passages from the same batch as negatives can make the computation efficient.",
+                    "evidence_verified": false,
+                    "source": null,
+                    "chunk_id": null
+                },
+                {
+                    "claim": "When searching for the top-k matches for a single query embedding, only the nearest p (e.g., p = 10) partitions are searched.",
+                    "verdict": "supported",
+                    "evidence": "Given a question q at run-time, we derive its embedding vq = EQ(q) and retrieve the top k passages with embeddings closest to vq.",
+                    "evidence_verified": true,
+                    "source": "2004.04906_dense_passage_retrieval.pdf",
+                    "chunk_id": "2004.04906_dense_passage_retrieval_1600"
+                },
+                {
+                    "claim": "To improve memory efficiency, every embedding is divided into s (e.g., s = 16) sub-vectors, each represented using one byte.",
+                    "verdict": "supported",
+                    "evidence": "every embedding is divided into s (e.g., s = 16) sub-vectors, each represented using one byte.",
+                    "evidence_verified": true,
+                    "source": "2004.12832_colbert.pdf",
+                    "chunk_id": "2004.12832_colbert_4400"
+                },
+                {
+                    "claim": "FAISS conducts the similarity computations in this compressed domain, leading to cheaper computations and thus faster search.",
+                    "verdict": "uncertain",
+                    "evidence": "Given a question q at run-time, we derive its embedding vq = EQ(q) and retrieve the top k passages with embeddings closest to vq. In our faiss-based implementation, we use an IVFPQ index (“inverted file with product quantization”). This index partitions the embedding space into P (e.g., P = 1000) cells based on k-means clustering and then assigns each document embedding to its nearest cell based on the selected vector-similarity metric. For serving queries, when searching for the top-k′ matches for a single query embedding, only the nearest p (e.g., p = 10) partitions are searched. To improve memory efficiency, every embedding is divided into s (e.g., s = 16) sub-vectors, each represented using one byte. Moreover, the index conducts the similarity computations in this compressed domain, leading to cheaper computations and thus faster search.",
+                    "evidence_verified": false,
+                    "source": null,
+                    "chunk_id": null
+                }
+            ],
+            "message": "Preliminary LLM-based evaluation. Score is supported claims divided by all extracted claims. Uncertain claims count as not verified. Manual review is required."
+        }
+    },
+    {
+        "question": "What is the purpose of LoRA in fine-tuning large language models?",
+        "answer": "LoRA's purpose in fine-tuning large language models is to allow quick task-switching when deployed as a service by sharing the vast majority of the model parameters, while retaining high model quality without introducing inference latency or reducing input sequence length.",
+        "evaluation": {
+            "status": "evaluated",
+            "faithfulness_score": 1.0,
+            "supported_claims": 1,
+            "unsupported_claims": 0,
+            "uncertain_claims": 0,
+            "total_claims": 1,
+            "claims": [
+                {
+                    "claim": "LoRA's purpose in fine-tuning large language models is to allow quick task-switching when deployed as a service by sharing the vast majority of the model parameters, while retaining high model quality without introducing inference latency or reducing input sequence length.",
+                    "verdict": "supported",
+                    "evidence": "different tasks. We propose LoRA, an efﬁcient adaptation strategy that neither introduces inference latency nor reduces input sequence length while retaining high model quality. Importantly, it allows for quick task-switching when deployed as a service by sharing the vast majority of the model parameters.",
+                    "evidence_verified": true,
+                    "source": "2106.09685_lora.pdf",
+                    "chunk_id": "2106.09685_lora_7200"
+                }
+            ],
+            "message": "Preliminary LLM-based evaluation. Score is supported claims divided by all extracted claims. Uncertain claims count as not verified. Manual review is required."
+        }
+    }
+]

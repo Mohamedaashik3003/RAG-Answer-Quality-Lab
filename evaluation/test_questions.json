@@ -1,0 +1,36 @@
+
+[
+  {
+    "question": "What is Retrieval Augmented Generation and how does it work?",
+    "relevant_documents": [
+      "2005.11401_retrieval_augmented_generation.pdf",
+      "2401.15884_corrective_rag.pdf",
+      "2309.15217_ragas.pdf"
+    ]
+  },
+  {
+    "question": "What is the Transformer architecture and how does self-attention work?",
+    "relevant_documents": [
+      "1706.03762_attention_transformers.pdf"
+    ]
+  },
+  {
+    "question": "What are sentence embeddings and how are they used?",
+    "relevant_documents": [
+      "1908.10084_sentence_bert.pdf"
+    ]
+  },
+  {
+    "question": "What is FAISS and how does similarity search work?",
+    "relevant_documents": [
+    "1702.08734_faiss.pdf",
+    "2004.12832_colbert.pdf"
+]
+  },
+  {
+    "question": "What is the purpose of LoRA in fine-tuning large language models?",
+    "relevant_documents": [
+      "2106.09685_lora.pdf"
+    ]
+  }
+]
